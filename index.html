@@ -1,1 +1,1012 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090812">
+  <meta name="description" content="Official personal portfolio of Ruddro Kumar Sharma.">
+  <title>Ruddro Kumar Sharma | Official Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #090812;
+      --bg2: #100d1c;
+      --surface: rgba(255,255,255,.045);
+      --surface2: rgba(255,255,255,.075);
+      --text: #f7f3ff;
+      --muted: #aaa2bc;
+      --purple: #a78bfa;
+      --gold: #d8b878;
+      --cyan: #83d9e8;
+      --border: rgba(216,184,120,.19);
+      --shadow: rgba(0,0,0,.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+      transition: background .4s, color .4s;
+    }
+
+    body.light {
+      --bg: #f5f1fa;
+      --bg2: #eae4f3;
+      --surface: rgba(255,255,255,.7);
+      --surface2: rgba(255,255,255,.9);
+      --text: #211832;
+      --muted: #71677e;
+      --border: rgba(105,75,145,.2);
+      --shadow: rgba(60,40,90,.12);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    #stars {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -3;
+      pointer-events: none;
+    }
+
+    .background-glow {
+      position: fixed;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
+      z-index: -2;
+      opacity: .2;
+    }
+
+    .glow-one {
+      background: #8652df;
+      top: -180px;
+      left: -160px;
+    }
+
+    .glow-two {
+      background: #c39a52;
+      bottom: -200px;
+      right: -150px;
+      opacity: .12;
+    }
+
+    .glow-three {
+      background: #4c6fae;
+      top: 45%;
+      right: 25%;
+      opacity: .09;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(9,8,18,.72);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(22px);
+    }
+
+    body.light header {
+      background: rgba(245,241,250,.8);
+    }
+
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 19px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 29px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .theme-btn {
+      width: 39px;
+      height: 39px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 17px;
+    }
+
+    /* Hero */
+
+    .hero {
+      max-width: 1200px;
+      min-height: 100vh;
+      padding: 145px 25px 75px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 30px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 27px;
+    }
+
+    .status-dot {
+      height: 7px;
+      width: 7px;
+      border-radius: 50%;
+      background: #8dd9a8;
+      box-shadow: 0 0 12px #8dd9a8;
+    }
+
+    h1 {
+      font-size: clamp(43px, 6vw, 76px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -3.5px;
+    }
+
+    .name-gradient {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      background: linear-gradient(
+        110deg,
+        #e8d4a7 0%,
+        #c6a4f6 48%,
+        #8ed9e5 100%
+      );
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-description {
+      max-width: 510px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 2;
+      margin-top: 25px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 23px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .btn-primary {
+      color: #1c1423;
+      background: linear-gradient(120deg, #e8d2a0, #b99ae6);
+      box-shadow: 0 10px 35px rgba(184,151,218,.18);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 35px rgba(167,139,250,.2);
+    }
+
+    /* Premium 3D profile */
+
+    .profile-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .scene {
+      width: 100%;
+      min-height: 460px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1100px;
+      touch-action: pan-y;
+    }
+
+    .profile-frame {
+      width: min(335px, 78vw);
+      aspect-ratio: 3 / 4;
+      position: relative;
+      padding: 10px;
+      border-radius: 28px;
+      background: linear-gradient(
+        145deg,
+        rgba(216,184,120,.4),
+        rgba(167,139,250,.22),
+        rgba(131,217,232,.2)
+      );
+      border: 1px solid rgba(216,184,120,.45);
+      box-shadow:
+        0 35px 85px rgba(0,0,0,.4),
+        0 0 45px rgba(167,139,250,.12),
+        inset 0 0 25px rgba(255,255,255,.06);
+      transform-style: preserve-3d;
+      cursor: grab;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .profile-frame:active {
+      cursor: grabbing;
+    }
+
+    .profile-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      z-index: -1;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #d8b878, #a78bfa, #83d9e8);
+      filter: blur(20px);
+      opacity: .45;
+    }
+
+    .profile-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 27px;
+      border: 1px solid rgba(255,255,255,.2);
+      pointer-events: none;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .profile-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 16px;
+      background: rgba(12,9,20,.78);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(216,184,120,.3);
+      border-radius: 14px;
+      transform: translateZ(35px);
+    }
+
+    .profile-caption strong {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .profile-caption span {
+      display: block;
+      margin-top: 5px;
+      color: #d8c9e5;
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+
+    .drag-hint {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    /* Sections */
+
+    section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 90px 25px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading small {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .section-heading h2 {
+      margin-top: 12px;
+      font-size: clamp(32px, 4vw, 46px);
+      letter-spacing: -2px;
+    }
+
+    .section-heading h2 span {
+      font-family: "Playfair Display", serif;
+      color: var(--purple);
+    }
+
+    .about-card {
+      max-width: 850px;
+      margin: auto;
+      padding: 42px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      text-align: center;
+      color: var(--muted);
+      line-height: 2;
+      font-size: 14px;
+      box-shadow: 0 20px 60px var(--shadow);
+    }
+
+    .about-card strong {
+      color: var(--gold);
+    }
+
+    /* Interests */
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .interest-card {
+      position: relative;
+      overflow: hidden;
+      padding: 30px 25px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      transition: .35s;
+    }
+
+    .interest-card::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 130px;
+      height: 130px;
+      background: rgba(167,139,250,.12);
+      filter: blur(30px);
+      border-radius: 50%;
+    }
+
+    .interest-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold);
+      box-shadow: 0 18px 45px var(--shadow);
+    }
+
+    .interest-icon {
+      font-size: 29px;
+      margin-bottom: 18px;
+    }
+
+    .interest-card h3 {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .interest-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background: var(--surface);
+      text-decoration: none;
+      transition: .3s;
+    }
+
+    .contact-item:hover {
+      transform: translateX(7px);
+      border-color: var(--gold);
+      background: var(--surface2);
+    }
+
+    .contact-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(
+        135deg,
+        rgba(167,139,250,.2),
+        rgba(216,184,120,.13)
+      );
+      color: var(--gold);
+      font-size: 21px;
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 15px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* Scroll animation */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity .8s, transform .8s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media(max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+        padding-top: 135px;
+      }
+
+      .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .scene {
+        min-height: 430px;
+      }
+
+      .interest-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+    }
+
+    @media(max-width: 520px) {
+      nav {
+        padding: 14px;
+      }
+
+      .logo {
+        font-size: 16px;
+      }
+
+      .nav-links {
+        gap: 11px;
+      }
+
+      .nav-links a {
+        font-size: 10px;
+      }
+
+      .nav-links a:nth-child(2) {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .interest-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        padding: 25px 20px;
+      }
+
+      section {
+        padding: 65px 18px;
+      }
+
+      .scene {
+        min-height: 390px;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="stars"></canvas>
+
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="background-glow glow-three"></div>
+
+  <header>
+    <nav>
+      <div class="logo">RUDDRO<span>.</span></div>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">☀</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <div class="hero" id="home">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          WELCOME TO MY PERSONAL SPACE
+        </div>
+
+        <h1>
+          Hello, I'm<br>
+          <span class="name-gradient">Ruddro Kumar<br>Sharma</span>
+        </h1>
+
+        <p class="hero-description">
+          Welcome to my personal digital world. A place where
+          personality, creativity and technology come together.
+          Explore my journey, discover my interests and feel free
+          to connect with me.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#about" class="btn btn-primary">
+            Discover More ↗
+          </a>
+
+          <a href="#contact" class="btn btn-secondary">
+            Contact Me
+          </a>
+        </div>
+
+      </div>
+
+      <div class="profile-area">
+
+        <div class="scene">
+          <div class="profile-frame" id="profileFrame">
+
+            <img
+              src="./ae2c62c4-52e9-435b-b717-f62ac4406a1d.jpeg"
+              alt="Ruddro Kumar Sharma"
+              class="profile-photo"
+            >
+
+            <div class="profile-caption">
+              <strong>Ruddro Kumar Sharma</strong>
+              <span>PERSONAL PORTFOLIO</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="drag-hint">
+          ✦ DRAG TO EXPLORE THE 3D FRAME ✦
+        </div>
+
+      </div>
+
+    </div>
+
+    <section id="about" class="reveal">
+
+      <div class="section-heading">
+        <small>A LITTLE INTRODUCTION</small>
+        <h2>About <span>Me</span></h2>
+      </div>
+
+      <div class="about-card">
+        Hello! I'm <strong>Ruddro Kumar Sharma</strong>.
+
+        Welcome to my personal portfolio. This website is
+        a reflection of my identity, personality and interests.
+
+        I believe in staying curious, exploring new ideas
+        and continuously learning. I enjoy discovering
+        interesting things and connecting with people.
+
+        <br><br>
+
+        Thank you for visiting my digital space.
+        Feel free to explore and connect with me!
+      </div>
+
+    </section>
+
+    <section id="interests" class="reveal">
+
+      <div class="section-heading">
+        <small>THINGS THAT INSPIRE ME</small>
+        <h2>My <span>Interests</span></h2>
+      </div>
+
+      <div class="interest-grid">
+
+        <div class="interest-card">
+          <div class="interest-icon">💻</div>
+          <h3>Technology</h3>
+          <p>
+            Exploring the digital world, modern technology
+            and exciting innovations.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">🎨</div>
+          <h3>Creativity</h3>
+          <p>
+            Appreciating beautiful designs, fresh ideas
+            and creative expression.
+          </p>
+        </div>
+
+        <div class="interest-card">
+          <div class="interest-icon">🚀</div>
+          <h3>Learning</h3>
+          <p>
+            Staying curious, discovering new things
+            and growing every day.
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="contact" class="reveal">
+
+      <div class="section-heading">
+        <small>LET'S STAY CONNECTED</small>
+        <h2>Contact <span>Me</span></h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <a class="contact-item" href="tel:+918341411675">
+          <div class="contact-icon">☎</div>
+          <div>
+            <small>PHONE NUMBER</small>
+            <strong>+91 8341411675</strong>
+          </div>
+        </a>
+
+        <a
+          class="contact-item"
+          href="https://www.facebook.com/share/1DpFvmiWQ8/?mibextid=wwXIfr"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <div class="contact-icon">f</div>
+          <div>
+            <small>FACEBOOK PROFILE</small>
+            <strong>Connect with me on Facebook ↗</strong>
+          </div>
+        </a>
+
+        <a
+          class="contact-item"
+          href="mailto:ruddrosharma56@gmail.com"
+        >
+          <div class="contact-icon">✉</div>
+          <div>
+            <small>GMAIL ADDRESS</small>
+            <strong>ruddrosharma56@gmail.com</strong>
+          </div>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span>
+    <span>Ruddro Kumar Sharma</span>.
+    All Rights Reserved. Crafted with ♥
+  </footer>
+
+  <script>
+
+    // Footer year
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    // Light and dark theme
+    const themeToggle = document.getElementById("themeToggle");
+
+    themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+
+      themeToggle.textContent =
+        document.body.classList.contains("light") ? "☾" : "☀";
+    });
+
+    // 3D interactive profile frame
+    const frame = document.getElementById("profileFrame");
+
+    let rotateX = 0;
+    let rotateY = 0;
+
+    let startX = 0;
+    let startY = 0;
+    let startRotateX = 0;
+    let startRotateY = 0;
+
+    let dragging = false;
+    let activePointer = null;
+
+    function updateFrame() {
+      frame.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    }
+
+    frame.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      activePointer = e.pointerId;
+
+      startX = e.clientX;
+      startY = e.clientY;
+
+      startRotateX = rotateX;
+      startRotateY = rotateY;
+
+      frame.setPointerCapture(e.pointerId);
+    });
+
+    frame.addEventListener("pointermove", (e) => {
+      if (!dragging || e.pointerId !== activePointer) return;
+
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      // Horizontal rotation: -90 to +90 degrees
+      rotateY = Math.max(
+        -90,
+        Math.min(90, startRotateY + dx * 0.45)
+      );
+
+      // Vertical tilt: 20 degrees down, 15 degrees up
+      rotateX = Math.max(
+        -20,
+        Math.min(15, startRotateX - dy * 0.15)
+      );
+
+      updateFrame();
+    });
+
+    function stopDrag(e) {
+      if (e.pointerId !== activePointer) return;
+
+      dragging = false;
+      activePointer = null;
+    }
+
+    frame.addEventListener("pointerup", stopDrag);
+    frame.addEventListener("pointercancel", stopDrag);
+
+    // Premium animated star background
+    const canvas = document.getElementById("stars");
+    const ctx = canvas.getContext("2d");
+
+    let stars = [];
+    let width = 0;
+    let height = 0;
+
+    function resizeStars() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+
+      const count = Math.min(
+        110,
+        Math.floor(width / 12)
+      );
+
+      stars = Array.from({length: count}, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.3 + .3,
+        speed: Math.random() * .3 + .05,
+        opacity: Math.random() * .55 + .15,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, width, height);
+
+      const time = Date.now() * .001;
+
+      stars.forEach(star => {
+        star.y -= star.speed;
+
+        if (star.y < -5) {
+          star.y = height + 5;
+          star.x = Math.random() * width;
+        }
+
+        const glow =
+          star.opacity *
+          (.7 + Math.sin(time + star.phase) * .3);
+
+        ctx.beginPath();
+        ctx.arc(
+          star.x,
+          star.y,
+          star.radius,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle =
+          `rgba(216,184,120,${glow})`;
+
+        ctx.fill();
+      });
+
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener("resize", resizeStars);
+
+    resizeStars();
+    animateStars();
+
+    // Reveal sections while scrolling
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach(el => {
+      observer.observe(el);
+    });
+
+  </script>
+
+</body>
+</html>
